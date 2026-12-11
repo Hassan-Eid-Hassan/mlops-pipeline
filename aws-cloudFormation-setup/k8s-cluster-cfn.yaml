@@ -200,6 +200,10 @@ Resources:
           helm install my-mlflow community-charts/mlflow --version 0.12.2 -f values.yaml
           kubectl patch svc my-mlflow --type='merge' -p '{"spec":{"type":"NodePort","ports":[{"port": 5000,"targetPort": 5000,"protocol": "TCP","nodePort": 30500}]}}'
 
+          echo "Deploying model server to the cluster..."
+          kubectl apply -f https://raw.githubusercontent.com/Hassan-Eid-Hassan/MlOps/refs/heads/main/k8s-model-manifests/model-server-deployment.yaml
+          kubectl apply -f https://raw.githubusercontent.com/Hassan-Eid-Hassan/MlOps/refs/heads/main/k8s-model-manifests/model-server-service.yaml
+
   K8sWorkerInstance1:
     Type: AWS::EC2::Instance
     DependsOn: K8sMasterInstance

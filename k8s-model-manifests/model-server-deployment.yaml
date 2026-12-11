@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: model-server
-          image: __IMAGE__
+          image: hassaneid/diabetes-model-server
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8080
